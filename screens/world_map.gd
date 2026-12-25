@@ -91,7 +91,7 @@ func _ready() -> void:
 			enter_btn.text = "Chơi lại"
 			UITheme.style_button(enter_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 16)
 		elif unlocked:
-			enter_btn.text = "Khám phá →"
+			enter_btn.text = "Khám phá"
 			UITheme.style_button(enter_btn, z["color"], UITheme.INK_DARK, 16, 16)
 		else:
 			enter_btn.text = "Đã khóa"

@@ -59,7 +59,7 @@ func _ready() -> void:
 	scroll.add_child(v)
 
 	v.add_child(UITheme.make_label(flow["title"], 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UITheme.make_label(flow["mode_hint"] + " (Nhấn từng thẻ theo thứ tự 1 → %d để nối thành dây chuyền)" % _steps_correct.size(), 15, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UITheme.make_label(flow["mode_hint"] + " (Nhấn từng thẻ theo thứ tự 1 đến %d để nối thành dây chuyền)" % _steps_correct.size(), 15, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	# Khung chuỗi đã nối
 	var chain_panel := PanelContainer.new()
@@ -101,7 +101,7 @@ func _ready() -> void:
 	btn_row.add_child(_check_btn)
 
 	_done_btn = Button.new()
-	_done_btn.text = "Hoàn thành & Nhận thưởng →"
+	_done_btn.text = "Hoàn thành & Nhận thưởng"
 	_done_btn.custom_minimum_size = Vector2(260, 48)
 	_done_btn.visible = false
 	UITheme.style_button(_done_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 16)
@@ -156,7 +156,7 @@ func _render_all() -> void:
 		c.queue_free()
 
 	if _selected_order.is_empty():
-		var hint_lbl := UITheme.make_label("Nhấn vào các thẻ bên dưới để nối bước 1 → bước %d..." % _steps_correct.size(), 16, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER)
+		var hint_lbl := UITheme.make_label("Nhấn vào các thẻ bên dưới để nối bước 1 đến bước %d..." % _steps_correct.size(), 16, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER)
 		hint_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hint_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_chain_box.add_child(hint_lbl)
@@ -165,7 +165,7 @@ func _render_all() -> void:
 			var idx: int = _selected_order[pos]
 			var step: Dictionary = _steps_correct[idx]
 			if pos > 0:
-				_chain_box.add_child(UITheme.make_label("→", 22, GameData.ZONES[_zone_id]["accent"]))
+				_chain_box.add_child(UITheme.make_label(">", 22, GameData.ZONES[_zone_id]["accent"]))
 			var slot := PanelContainer.new()
 			slot.custom_minimum_size = Vector2(150, 96)
 			slot.add_theme_stylebox_override("panel", UITheme.make_panel(Color.WHITE, GameData.ZONES[_zone_id]["accent"], 16, 2, false))
@@ -244,7 +244,7 @@ func _check_answer() -> void:
 			var second_step: String = str(_steps_correct[1]["label"]) if _steps_correct.size() > 1 else ""
 			msg += "\nGợi ý: Bắt đầu bằng «%s»" % first_step
 			if not second_step.is_empty():
-				msg += " → tiếp theo là «%s»." % second_step
+				msg += " > tiếp theo là «%s»." % second_step
 			else:
 				msg += "."
 		_feedback_lbl.text = msg

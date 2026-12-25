@@ -68,7 +68,7 @@ func _ready() -> void:
 		var msg := "Các cơ quan của %s đã được tự động bổ sung vào mô hình cơ thể!" % z["vi_title"]
 		var next_zid: String = str(reward.get("unlocked_next_zone", ""))
 		if not next_zid.is_empty():
-			msg += "\n→ Đã mở khóa khu vực mới: %s – %s!" % [GameData.ZONES[next_zid]["title"], GameData.ZONES[next_zid]["vi_title"]]
+			msg += "\nĐã mở khóa khu vực mới: %s – %s!" % [GameData.ZONES[next_zid]["title"], GameData.ZONES[next_zid]["vi_title"]]
 		unlock_box.add_child(UITheme.make_label(msg, 15, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var new_badges: Array = reward.get("new_badges", [])
@@ -90,7 +90,7 @@ func _ready() -> void:
 
 	if return_to_zone and not zone_id.is_empty():
 		var z_btn := Button.new()
-		z_btn.text = "← Về khu vực"
+		z_btn.text = "Về khu vực"
 		z_btn.custom_minimum_size = Vector2(180, 48)
 		UITheme.style_button(z_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 16, 16)
 		z_btn.pressed.connect(SceneRouter.open_zone.bind(zone_id))

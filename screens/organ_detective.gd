@@ -83,7 +83,7 @@ func _ready() -> void:
 	v.add_child(bottom)
 
 	_next_btn = Button.new()
-	_next_btn.text = "Manh mối tiếp theo →"
+	_next_btn.text = "Manh mối tiếp theo"
 	_next_btn.custom_minimum_size = Vector2(240, 48)
 	_next_btn.visible = false
 	UITheme.style_button(_next_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 18, 17)
@@ -166,7 +166,7 @@ func _choose_option(chosen_id: String, clicked_btn: Button) -> void:
 		_feedback_lbl.text = "Chưa đúng rồi! Đáp án chính xác là %s.\n%s" % [target_organ["name"], target_organ["function"]]
 
 	_next_btn.visible = true
-	_next_btn.text = "Hoàn thành! →" if _index >= _tasks.size() - 1 else "Manh mối tiếp theo →"
+	_next_btn.text = "Hoàn thành!" if _index >= _tasks.size() - 1 else "Manh mối tiếp theo"
 
 
 func _on_next() -> void:

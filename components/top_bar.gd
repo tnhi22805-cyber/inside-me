@@ -21,7 +21,7 @@ func _init(title_text: String = "", back_scene: String = "") -> void:
 	add_child(hbox)
 
 	var back_btn := Button.new()
-	back_btn.text = "← Quay lại"
+	back_btn.text = "Quay lại"
 	UITheme.style_button(back_btn, Color("#F3EDF7"), UITheme.INK_DARK, 14, 15)
 	back_btn.pressed.connect(func():
 		if not _back_target.is_empty():

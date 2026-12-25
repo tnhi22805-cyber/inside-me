@@ -136,7 +136,7 @@ func _ready() -> void:
 	v.add_child(bottom)
 
 	_next_btn = Button.new()
-	_next_btn.text = "Câu tiếp theo →"
+	_next_btn.text = "Câu tiếp theo"
 	_next_btn.custom_minimum_size = Vector2(220, 48)
 	_next_btn.visible = false
 	UITheme.style_button(_next_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 18, 17)
@@ -211,7 +211,7 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 		})
 
 	_next_btn.visible = true
-	_next_btn.text = "Tổng kết bài làm →" if _index >= _questions.size() - 1 else "Câu tiếp theo →"
+	_next_btn.text = "Tổng kết bài làm" if _index >= _questions.size() - 1 else "Câu tiếp theo"
 
 
 func _on_next() -> void:
@@ -320,7 +320,7 @@ func _show_summary() -> void:
 		btn_row.add_child(retry_wrong_btn)
 
 	var finish_btn := Button.new()
-	finish_btn.text = "Hoàn thành & Nhận thưởng →"
+	finish_btn.text = "Hoàn thành & Nhận thưởng"
 	finish_btn.custom_minimum_size = Vector2(240, 48)
 	UITheme.style_button(finish_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 16)
 	finish_btn.pressed.connect(func():

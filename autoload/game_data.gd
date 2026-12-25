@@ -461,7 +461,7 @@ const QUIZ_QUESTIONS := {
 		{"q": "Chức năng chính của ruột già là gì?", "options": ["Nhai thức ăn", "Hấp thụ nước và hình thành phân", "Tiết dịch mật", "Bơm máu"], "answer": 1, "explain": "Ruột già thu hồi nước và khoáng chất còn lại rồi tạo thành phân."},
 		{"q": "Gan giúp ích gì cho quá trình tiêu hóa?", "options": ["Tiết dịch mật giúp tiêu hóa chất béo", "Hít khí oxy", "Bảo vệ não bộ", "Chứa nước tiểu"], "answer": 0, "explain": "Gan sản xuất dịch mật để nhũ tương hóa chất béo và còn lọc độc tố cho cơ thể."},
 		{"q": "Tụy đóng vai trò nào sau đây?", "options": ["Tiết enzyme tiêu hóa và điều hòa đường huyết", "Bơm máu qua phổi", "Tạo phản xạ ở tay", "Nâng đỡ đầu"], "answer": 0, "explain": "Tụy tiết enzyme tiêu hóa thức ăn và hormone insulin ổn định đường trong máu."},
-		{"q": "Thứ tự đúng của đường đi thức ăn là gì?", "options": ["Miệng → Dạ dày → Thực quản → Ruột", "Miệng → Thực quản → Dạ dày → Ruột non → Ruột già", "Thực quản → Miệng → Ruột già → Dạ dày", "Dạ dày → Ruột già → Ruột non → Miệng"], "answer": 1, "explain": "Thức ăn đi lần lượt: Miệng → Thực quản → Dạ dày → Ruột non → Ruột già."},
+		{"q": "Thứ tự đúng của đường đi thức ăn là gì?", "options": ["Miệng > Dạ dày > Thực quản > Ruột", "Miệng > Thực quản > Dạ dày > Ruột non > Ruột già", "Thực quản > Miệng > Ruột già > Dạ dày", "Dạ dày > Ruột già > Ruột non > Miệng"], "answer": 1, "explain": "Thức ăn đi lần lượt: Miệng > Thực quản > Dạ dày > Ruột non > Ruột già."},
 	],
 	"filter_station": [
 		{"q": "Cơ quan chính có nhiệm vụ lọc máu và tạo nước tiểu là gì?", "options": ["Tim", "Hai quả thận", "Phổi", "Gan"], "answer": 1, "explain": "Hai quả thận đóng vai trò như trạm lọc tinh vi làm sạch máu mỗi ngày."},
@@ -470,7 +470,7 @@ const QUIZ_QUESTIONS := {
 		{"q": "Người bình thường có mấy quả thận?", "options": ["1 quả", "2 quả", "3 quả", "4 quả"], "answer": 1, "explain": "Cơ thể người có 2 quả thận: thận trái và thận phải nằm đối xứng vùng thắt lưng."},
 		{"q": "Vì sao thận phải thường nằm thấp hơn thận trái một chút?", "options": ["Vì gần tim", "Để nhường chỗ cho gan phía trên", "Vì gần dạ dày", "Vì nhỏ hơn"], "answer": 1, "explain": "Lá gan lớn nằm ở phía trên bên phải ổ bụng nên đẩy thận phải hơi thấp xuống."},
 		{"q": "Thói quen nào sau đây tốt nhất cho sức khỏe của thận?", "options": ["Uống đủ nước sạch mỗi ngày", "Nhịn đi vệ sinh lâu", "Ăn thật nhiều muối", "Chỉ uống nước ngọt có ga"], "answer": 0, "explain": "Uống đủ nước giúp thận lọc chất thải dễ dàng và phòng ngừa sỏi thận."},
-		{"q": "Đường đi đúng của nước tiểu là gì?", "options": ["Bàng quang → Thận → Niệu đạo", "Thận → Niệu quản → Bàng quang → Niệu đạo", "Thận → Thực quản → Bàng quang", "Dạ dày → Thận → Bàng quang"], "answer": 1, "explain": "Nước tiểu đi từ Thận → Niệu quản → Bàng quang → Niệu đạo để thải ra ngoài."},
+		{"q": "Đường đi đúng của nước tiểu là gì?", "options": ["Bàng quang > Thận > Niệu đạo", "Thận > Niệu quản > Bàng quang > Niệu đạo", "Thận > Thực quản > Bàng quang", "Dạ dày > Thận > Bàng quang"], "answer": 1, "explain": "Nước tiểu đi từ Thận > Niệu quản > Bàng quang > Niệu đạo để thải ra ngoài."},
 		{"q": "Hệ tiết niệu giúp cơ thể duy trì điều gì?", "options": ["Cân bằng nước và loại bỏ chất thải lỏng", "Tạo ra giọng nói", "Ghi nhớ từ vựng", "Nâng đỡ đầu"], "answer": 0, "explain": "Hệ tiết niệu lọc bỏ chất thải hòa tan và giữ cân bằng nước, muối khoáng."},
 	],
 	"movement_world": [
