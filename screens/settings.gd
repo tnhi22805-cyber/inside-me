@@ -26,7 +26,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 18)
 	margin.add_child(outer)
 
-	var top := TopBar.new("⚙ Cài đặt trò chơi", "res://screens/main_menu.tscn")
+	var top := TopBar.new("Cài đặt trò chơi", "res://screens/main_menu.tscn")
 	outer.add_child(top)
 
 	var center := CenterContainer.new()
@@ -43,7 +43,7 @@ func _ready() -> void:
 	card.add_child(v)
 
 	# Tên người chơi
-	v.add_child(UITheme.make_label("👤 Tên nhà khám phá", 18, UITheme.INK_DARK))
+	v.add_child(UITheme.make_label("Tên nhà khám phá", 18, UITheme.INK_DARK))
 	var name_row := HBoxContainer.new()
 	name_row.add_theme_constant_override("separation", 12)
 	v.add_child(name_row)
@@ -61,14 +61,14 @@ func _ready() -> void:
 	UITheme.style_button(save_name_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 14, 15)
 	save_name_btn.pressed.connect(func():
 		SaveManager.set_player_name(_name_input.text)
-		_status_lbl.text = "✅ Đã lưu tên người chơi!"
+		_status_lbl.text = "✓ Đã lưu tên người chơi!"
 	)
 	name_row.add_child(save_name_btn)
 
 	v.add_child(HSeparator.new())
 
 	# Âm thanh
-	v.add_child(UITheme.make_label("🔊 Âm thanh hiệu ứng", 18, UITheme.INK_DARK))
+	v.add_child(UITheme.make_label("Âm thanh hiệu ứng", 18, UITheme.INK_DARK))
 	var vol_row := HBoxContainer.new()
 	vol_row.add_theme_constant_override("separation", 14)
 	v.add_child(vol_row)
@@ -100,7 +100,7 @@ func _ready() -> void:
 	v.add_child(_mute_chk)
 
 	var test_btn := Button.new()
-	test_btn.text = "♪ Nghe thử âm thanh"
+	test_btn.text = "Nghe thử âm thanh"
 	test_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	UITheme.style_button(test_btn, UITheme.PASTEL_YELLOW, UITheme.INK_DARK, 14, 15)
 	test_btn.pressed.connect(func(): AudioManager.play_sfx("correct"))
@@ -109,7 +109,7 @@ func _ready() -> void:
 	v.add_child(HSeparator.new())
 
 	# Dữ liệu lưu cục bộ
-	v.add_child(UITheme.make_label("💾 Lưu trữ ngoại tuyến", 18, UITheme.INK_DARK))
+	v.add_child(UITheme.make_label("Lưu trữ ngoại tuyến", 18, UITheme.INK_DARK))
 	v.add_child(UITheme.make_label("Tiến trình được lưu tự động tại: user://inside_me_save.json (không cần internet hay tài khoản).", 14, UITheme.INK_SOFT, true))
 
 	_reset_btn = Button.new()
@@ -127,10 +127,10 @@ func _ready() -> void:
 func _on_reset_pressed() -> void:
 	if not _confirm_reset:
 		_confirm_reset = true
-		_reset_btn.text = "⚠ Nhấn lần nữa để XÁC NHẬN xóa tiến trình"
+		_reset_btn.text = "✖ Nhấn lần nữa để XÁC NHẬN xóa tiến trình"
 		_status_lbl.text = "Lưu ý: Toàn bộ điểm, huy hiệu và khu vực đã mở sẽ đặt lại từ đầu."
 		return
 	SaveManager.reset_progress()
 	_confirm_reset = false
 	_reset_btn.text = "↺ Đặt lại toàn bộ tiến trình"
-	_status_lbl.text = "✅ Đã đặt lại tiến trình thành công! Bạn có thể bắt đầu hành trình mới."
+	_status_lbl.text = "✓ Đã đặt lại tiến trình thành công! Bạn có thể bắt đầu hành trình mới."

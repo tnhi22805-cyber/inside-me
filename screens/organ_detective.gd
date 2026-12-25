@@ -38,7 +38,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 18)
 	margin.add_child(outer)
 
-	var top := TopBar.new("🕵️ Thám tử cơ quan – %s" % z["vi_title"], "")
+	var top := TopBar.new("Thám tử cơ quan – %s" % z["vi_title"], "")
 	top.back_pressed.connect(func(): SceneRouter.open_zone(_zone_id))
 	outer.add_child(top)
 
@@ -61,7 +61,7 @@ func _ready() -> void:
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	clue_panel.add_child(cv)
-	cv.add_child(UITheme.make_label("🔎 Manh mối chức năng:", 16, Color("#B45309"), false, HORIZONTAL_ALIGNMENT_CENTER))
+	cv.add_child(UITheme.make_label("Manh mối chức năng:", 16, Color("#B45309"), false, HORIZONTAL_ALIGNMENT_CENTER))
 	_clue_lbl = UITheme.make_label("", 22, UITheme.INK_DARK, true, HORIZONTAL_ALIGNMENT_CENTER)
 	cv.add_child(_clue_lbl)
 
@@ -154,7 +154,7 @@ func _choose_option(chosen_id: String, clicked_btn: Button) -> void:
 		_correct_count += 1
 		UITheme.style_button(clicked_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 20, 16, UITheme.PASTEL_MINT_DARK)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
-		_feedback_lbl.text = "✅ Chính xác! Đó là %s.\n%s" % [target_organ["name"], target_organ["function"]]
+		_feedback_lbl.text = "✓ Chính xác! Đó là %s.\n%s" % [target_organ["name"], target_organ["function"]]
 		SaveManager.discover_organ(target_id)
 		if not SaveManager.is_task_done(_zone_id, "detective"):
 			_earned_score += GameData.SCORE_DETECTIVE_ORGAN
@@ -163,7 +163,7 @@ func _choose_option(chosen_id: String, clicked_btn: Button) -> void:
 		AudioManager.play_sfx("wrong")
 		UITheme.style_button(clicked_btn, UITheme.PASTEL_RED_SOFT, UITheme.INK_DARK, 20, 16, UITheme.PASTEL_RED_DARK)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
-		_feedback_lbl.text = "❌ Chưa đúng rồi! Đáp án chính xác là %s.\n%s" % [target_organ["name"], target_organ["function"]]
+		_feedback_lbl.text = "✖ Chưa đúng rồi! Đáp án chính xác là %s.\n%s" % [target_organ["name"], target_organ["function"]]
 
 	_next_btn.visible = true
 	_next_btn.text = "Hoàn thành! →" if _index >= _tasks.size() - 1 else "Manh mối tiếp theo →"

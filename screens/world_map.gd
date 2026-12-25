@@ -18,7 +18,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 18)
 	margin.add_child(outer)
 
-	var top := TopBar.new("🗺 Bản đồ 5 khu vực khám phá", "res://screens/main_menu.tscn")
+	var top := TopBar.new("Bản đồ 5 khu vực khám phá", "res://screens/main_menu.tscn")
 	outer.add_child(top)
 
 	var body_h := HBoxContainer.new()
@@ -77,11 +77,11 @@ func _ready() -> void:
 
 		var status_text := ""
 		if completed:
-			status_text = "✅ Hoàn thành (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
+			status_text = "✓ Hoàn thành (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
 		elif unlocked:
-			status_text = "🔓 Đang mở (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
+			status_text = "▶ Đang mở (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
 		else:
-			status_text = "🔒 Hoàn thành khu vực trước để mở khóa"
+			status_text = "○ Hoàn thành khu vực trước để mở khóa"
 		info.add_child(UITheme.make_label(status_text, 14, z["accent"] if unlocked else UITheme.INK_SOFT))
 
 		var enter_btn := Button.new()
@@ -124,7 +124,7 @@ func _ready() -> void:
 	pv.add_child(UITheme.make_label("%d/5 khu vực hoàn thành\n%d/%d cơ quan đã mở" % [done_z, found, GameData.get_total_organ_count()], 15, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var ex_btn := Button.new()
-	ex_btn.text = "🧍 Xem chi tiết cơ thể"
+	ex_btn.text = "Xem chi tiết cơ thể"
 	UITheme.style_button(ex_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 16, 15)
 	ex_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/body_explorer.tscn"))
 	pv.add_child(ex_btn)

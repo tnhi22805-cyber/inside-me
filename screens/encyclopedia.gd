@@ -23,7 +23,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 16)
 	margin.add_child(outer)
 
-	var top := TopBar.new("📖 Bách khoa cơ thể", "res://screens/main_menu.tscn")
+	var top := TopBar.new("Bách khoa cơ thể", "res://screens/main_menu.tscn")
 	outer.add_child(top)
 
 	var bar := HBoxContainer.new()

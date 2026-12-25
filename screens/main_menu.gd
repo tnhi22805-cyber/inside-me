@@ -52,7 +52,7 @@ func _ready() -> void:
 	left.add_child(main_row)
 
 	var start_btn := Button.new()
-	start_btn.text = "🚀  Bắt đầu hành trình"
+	start_btn.text = "▶  Bắt đầu hành trình"
 	start_btn.custom_minimum_size = Vector2(270, 58)
 	UITheme.style_button(start_btn, UITheme.PASTEL_PINK, UITheme.INK_DARK, 22, 20)
 	start_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/world_map.tscn"))
@@ -74,28 +74,28 @@ func _ready() -> void:
 	left.add_child(grid)
 
 	var explore_btn := Button.new()
-	explore_btn.text = "🧍 Khám phá cơ thể"
+	explore_btn.text = "Khám phá cơ thể"
 	explore_btn.custom_minimum_size = Vector2(210, 48)
 	UITheme.style_button(explore_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 16, 16)
 	explore_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/body_explorer.tscn"))
 	grid.add_child(explore_btn)
 
 	var enc_btn := Button.new()
-	enc_btn.text = "📖 Bách khoa cơ thể"
+	enc_btn.text = "Bách khoa cơ thể"
 	enc_btn.custom_minimum_size = Vector2(210, 48)
 	UITheme.style_button(enc_btn, UITheme.PASTEL_PEACH, UITheme.INK_DARK, 16, 16)
 	enc_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/encyclopedia.tscn"))
 	grid.add_child(enc_btn)
 
 	var ach_btn := Button.new()
-	ach_btn.text = "🏆 Thành tựu"
+	ach_btn.text = "Thành tựu"
 	ach_btn.custom_minimum_size = Vector2(210, 48)
 	UITheme.style_button(ach_btn, UITheme.PASTEL_PURPLE, UITheme.INK_DARK, 16, 16)
 	ach_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/achievements.tscn"))
 	grid.add_child(ach_btn)
 
 	var quiz_btn := Button.new()
-	quiz_btn.text = "❓ Thử thách tổng hợp"
+	quiz_btn.text = "Thử thách tổng hợp"
 	quiz_btn.custom_minimum_size = Vector2(210, 48)
 	UITheme.style_button(quiz_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 16)
 	quiz_btn.pressed.connect(func():
@@ -109,14 +109,14 @@ func _ready() -> void:
 	left.add_child(bottom_row)
 
 	var guide_btn := Button.new()
-	guide_btn.text = "💡 Hướng dẫn chơi"
+	guide_btn.text = "Hướng dẫn chơi"
 	guide_btn.custom_minimum_size = Vector2(180, 44)
 	UITheme.style_button(guide_btn, Color.WHITE, UITheme.INK_DARK, 15, 15, UITheme.BORDER_SOFT)
 	guide_btn.pressed.connect(func(): _guide_modal.visible = true)
 	bottom_row.add_child(guide_btn)
 
 	var set_btn := Button.new()
-	set_btn.text = "⚙ Cài đặt"
+	set_btn.text = "Cài đặt"
 	set_btn.custom_minimum_size = Vector2(150, 44)
 	UITheme.style_button(set_btn, Color.WHITE, UITheme.INK_DARK, 15, 15, UITheme.BORDER_SOFT)
 	set_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/settings.tscn"))
@@ -252,7 +252,7 @@ func _build_guide_modal() -> void:
 	v.add_theme_constant_override("separation", 12)
 	card.add_child(v)
 
-	v.add_child(UITheme.make_label("💡 Hướng dẫn hành trình Inside Me", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UITheme.make_label("Hướng dẫn hành trình Inside Me", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
 	var lines := [
 		"1. Chọn 'Bắt đầu hành trình' để vào Bản đồ 5 khu vực cơ thể.",
 		"2. Trong mỗi khu vực, hoàn thành đủ 4 thử thách:",

@@ -50,14 +50,14 @@ func _ready() -> void:
 	badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	lv.add_child(badge)
 
-	lv.add_child(UITheme.make_label("🎯 Giới thiệu & mục tiêu", 21, UITheme.INK_DARK))
+	lv.add_child(UITheme.make_label("Giới thiệu & mục tiêu", 21, UITheme.INK_DARK))
 	lv.add_child(UITheme.make_label(z["description"], 16, UITheme.INK_DARK, true))
 	lv.add_child(UITheme.make_label("Nhiệm vụ: " + z["goal"], 15, UITheme.INK_SOFT, true))
 
 	var sep := HSeparator.new()
 	lv.add_child(sep)
 
-	lv.add_child(UITheme.make_label("🔍 Chạm để khám phá %d cơ quan trong khu vực:" % z["organs"].size(), 17, UITheme.INK_DARK))
+	lv.add_child(UITheme.make_label("Chạm để khám phá %d cơ quan trong khu vực:" % z["organs"].size(), 17, UITheme.INK_DARK))
 
 	var organ_scroll := ScrollContainer.new()
 	organ_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -113,7 +113,7 @@ func _ready() -> void:
 
 	var done_count := SaveManager.get_zone_task_progress(_zone_id)
 	var completed := SaveManager.is_zone_completed(_zone_id)
-	rv.add_child(UITheme.make_label("🎮 Thử thách khu vực (%d/4)" % done_count, 22, UITheme.INK_DARK))
+	rv.add_child(UITheme.make_label("Thử thách khu vực (%d/4)" % done_count, 22, UITheme.INK_DARK))
 
 	var pb := ProgressBar.new()
 	pb.min_value = 0
@@ -177,7 +177,7 @@ func _ready() -> void:
 		tv.add_theme_constant_override("separation", 4)
 		th.add_child(tv)
 
-		var title_txt: String = ("✅ " if is_done else "▶ ") + str(t["title"])
+		var title_txt: String = ("✓ " if is_done else "▶ ") + str(t["title"])
 		tv.add_child(UITheme.make_label(title_txt, 17, UITheme.INK_DARK))
 		tv.add_child(UITheme.make_label(t["desc"], 13, UITheme.INK_SOFT, true))
 
@@ -203,7 +203,7 @@ func _ready() -> void:
 		var done_banner := PanelContainer.new()
 		done_banner.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
 		rv.add_child(done_banner)
-		done_banner.add_child(UITheme.make_label("🎉 Tuyệt vời! Khu vực đã hoàn thành và các cơ quan đã được lắp vào mô hình cơ thể chính.", 15, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
+		done_banner.add_child(UITheme.make_label("★ Tuyệt vời! Khu vực đã hoàn thành và các cơ quan đã được lắp vào mô hình cơ thể chính.", 15, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		rv.add_child(UITheme.make_label("Hoàn thành cả 4 thử thách để nhận +%d điểm thưởng và lắp cơ quan vào cơ thể!" % GameData.SCORE_ZONE_COMPLETE, 14, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
@@ -243,7 +243,7 @@ func _show_quiz_retry_modal() -> void:
 	v.add_theme_constant_override("separation", 14)
 	card.add_child(v)
 
-	v.add_child(UITheme.make_label("📋 Kết quả Knowledge Challenge", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UITheme.make_label("Kết quả Knowledge Challenge", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var info_box := PanelContainer.new()
 	if has_hist:
@@ -253,7 +253,7 @@ func _show_quiz_retry_modal() -> void:
 		info_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5") if wrong_count == 0 else Color("#FFFBEB"), UITheme.PASTEL_MINT_DARK if wrong_count == 0 else Color("#F59E0B"), 18, 2, false))
 		var msg := "Lần làm gần nhất: Đúng %d / %d câu (%d%%)" % [correct, total, pct]
 		if wrong_count == 0:
-			msg += "\n🎉 Tuyệt vời! Bạn đã trả lời đúng 100%, không có câu sai nào."
+			msg += "\n★ Tuyệt vời! Bạn đã trả lời đúng 100%, không có câu sai nào."
 		else:
 			msg += "\nBạn có %d câu chưa đúng. Bạn muốn làm lại như thế nào?" % wrong_count
 		info_box.add_child(UITheme.make_label(msg, 16, UITheme.INK_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
@@ -268,7 +268,7 @@ func _show_quiz_retry_modal() -> void:
 
 	if has_hist and wrong_count > 0:
 		var wrong_btn := Button.new()
-		wrong_btn.text = "🎯 Chỉ làm lại câu sai (%d câu)" % wrong_count
+		wrong_btn.text = "Chỉ làm lại câu sai (%d câu)" % wrong_count
 		wrong_btn.custom_minimum_size = Vector2(0, 48)
 		UITheme.style_button(wrong_btn, UITheme.PASTEL_PEACH, UITheme.INK_DARK, 16, 16)
 		wrong_btn.pressed.connect(func():
@@ -279,7 +279,7 @@ func _show_quiz_retry_modal() -> void:
 		btn_col.add_child(wrong_btn)
 
 	var all_btn := Button.new()
-	all_btn.text = "🔁 Làm lại toàn bộ (%d câu)" % GameData.QUIZ_QUESTIONS[_zone_id].size()
+	all_btn.text = "↺ Làm lại toàn bộ (%d câu)" % GameData.QUIZ_QUESTIONS[_zone_id].size()
 	all_btn.custom_minimum_size = Vector2(0, 48)
 	UITheme.style_button(all_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 16, 16)
 	all_btn.pressed.connect(func():

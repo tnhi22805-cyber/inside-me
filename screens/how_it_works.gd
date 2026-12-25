@@ -40,7 +40,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 16)
 	margin.add_child(outer)
 
-	var top := TopBar.new("🔄 Cơ thể hoạt động thế nào? – %s" % z["vi_title"], "")
+	var top := TopBar.new("Cơ thể hoạt động thế nào? – %s" % z["vi_title"], "")
 	top.back_pressed.connect(func(): SceneRouter.open_zone(_zone_id))
 	outer.add_child(top)
 
@@ -165,7 +165,7 @@ func _render_all() -> void:
 			var idx: int = _selected_order[pos]
 			var step: Dictionary = _steps_correct[idx]
 			if pos > 0:
-				_chain_box.add_child(UITheme.make_label("➜", 22, GameData.ZONES[_zone_id]["accent"]))
+				_chain_box.add_child(UITheme.make_label("→", 22, GameData.ZONES[_zone_id]["accent"]))
 			var slot := PanelContainer.new()
 			slot.custom_minimum_size = Vector2(150, 96)
 			slot.add_theme_stylebox_override("panel", UITheme.make_panel(Color.WHITE, GameData.ZONES[_zone_id]["accent"], 16, 2, false))
@@ -230,7 +230,7 @@ func _check_answer() -> void:
 	if ok:
 		AudioManager.play_sfx("correct")
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
-		_feedback_lbl.text = "🎉 Chính xác! Bạn đã nối đúng hoàn toàn quá trình sinh học."
+		_feedback_lbl.text = "✓ Chính xác! Bạn đã nối đúng hoàn toàn quá trình sinh học."
 		_check_btn.visible = false
 		_done_btn.visible = true
 		_show_explanations()
@@ -238,11 +238,11 @@ func _check_answer() -> void:
 		AudioManager.play_sfx("wrong")
 		_wrong_attempts += 1
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
-		var msg: String = "❌ Thứ tự chưa đúng rồi! (Sai %d lần) Hãy bấm 'Làm lại' và thử sắp xếp lại nhé." % _wrong_attempts
+		var msg: String = "✖ Thứ tự chưa đúng rồi! (Sai %d lần) Hãy bấm 'Làm lại' và thử sắp xếp lại nhé." % _wrong_attempts
 		if _wrong_attempts > 3:
 			var first_step: String = str(_steps_correct[0]["label"])
 			var second_step: String = str(_steps_correct[1]["label"]) if _steps_correct.size() > 1 else ""
-			msg += "\n💡 Gợi ý: Bắt đầu bằng «%s»" % first_step
+			msg += "\nGợi ý: Bắt đầu bằng «%s»" % first_step
 			if not second_step.is_empty():
 				msg += " → tiếp theo là «%s»." % second_step
 			else:
@@ -254,7 +254,7 @@ func _show_explanations() -> void:
 	for c in _explain_box.get_children():
 		c.queue_free()
 	_explain_box.visible = true
-	_explain_box.add_child(UITheme.make_label("📖 Giải thích từng bước:", 17, UITheme.INK_DARK))
+	_explain_box.add_child(UITheme.make_label("Giải thích từng bước:", 17, UITheme.INK_DARK))
 	for i in _steps_correct.size():
 		var st: Dictionary = _steps_correct[i]
 		var p := PanelContainer.new()

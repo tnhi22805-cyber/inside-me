@@ -38,7 +38,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 14)
 	card.add_child(v)
 
-	var emoji_lbl := UITheme.make_label("🏆" if game_just_done else ("🎉" if zone_just_done else "🌟"), 54, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER)
+	var emoji_lbl := UITheme.make_label("♛" if game_just_done else ("★" if zone_just_done else "✓"), 54, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(emoji_lbl)
 
 	v.add_child(UITheme.make_label(str(info.get("title", "Hoàn thành thử thách!")), 30, UITheme.INK_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
@@ -51,9 +51,9 @@ func _ready() -> void:
 	var score_earned: int = int(info.get("score_earned", 0))
 	var bonus_text := "★ +%d điểm thử thách" % score_earned
 	if zone_just_done:
-		bonus_text += "\n🎁 +%d điểm thưởng hoàn thành khu vực!" % GameData.SCORE_ZONE_COMPLETE
+		bonus_text += "\n+ %d điểm thưởng hoàn thành khu vực!" % GameData.SCORE_ZONE_COMPLETE
 	if game_just_done:
-		bonus_text += "\n👑 +%d điểm thưởng HOÀN THÀNH TOÀN BỘ TRÒ CHƠI!" % GameData.SCORE_GAME_COMPLETE
+		bonus_text += "\n★ +%d điểm thưởng HOÀN THÀNH TOÀN BỘ TRÒ CHƠI!" % GameData.SCORE_GAME_COMPLETE
 
 	var score_box := PanelContainer.new()
 	score_box.add_theme_stylebox_override("panel", UITheme.make_panel(UITheme.PASTEL_YELLOW, Color("#F59E0B"), 18, 2, false))
@@ -65,10 +65,10 @@ func _ready() -> void:
 		var unlock_box := PanelContainer.new()
 		unlock_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 18, 2, false))
 		v.add_child(unlock_box)
-		var msg := "✨ Các cơ quan của %s đã được tự động bổ sung vào mô hình cơ thể!" % z["vi_title"]
+		var msg := "✓ Các cơ quan của %s đã được tự động bổ sung vào mô hình cơ thể!" % z["vi_title"]
 		var next_zid: String = str(reward.get("unlocked_next_zone", ""))
 		if not next_zid.is_empty():
-			msg += "\n🔓 Đã mở khóa khu vực mới: %s – %s!" % [GameData.ZONES[next_zid]["title"], GameData.ZONES[next_zid]["vi_title"]]
+			msg += "\n→ Đã mở khóa khu vực mới: %s – %s!" % [GameData.ZONES[next_zid]["title"], GameData.ZONES[next_zid]["vi_title"]]
 		unlock_box.add_child(UITheme.make_label(msg, 15, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var new_badges: Array = reward.get("new_badges", [])
@@ -81,7 +81,7 @@ func _ready() -> void:
 		var b_panel := PanelContainer.new()
 		b_panel.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#F5EEFF"), UITheme.PASTEL_PURPLE_DARK, 16, 2, false))
 		v.add_child(b_panel)
-		b_panel.add_child(UITheme.make_label("🏅 Huy hiệu mới đạt được: " + ", ".join(names), 15, UITheme.PASTEL_PURPLE_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
+		b_panel.add_child(UITheme.make_label("★ Huy hiệu mới đạt được: " + ", ".join(names), 15, UITheme.PASTEL_PURPLE_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -97,14 +97,14 @@ func _ready() -> void:
 		btn_row.add_child(z_btn)
 
 	var map_btn := Button.new()
-	map_btn.text = "🗺 Bản đồ khu vực"
+	map_btn.text = "Bản đồ khu vực"
 	map_btn.custom_minimum_size = Vector2(200, 48)
 	UITheme.style_button(map_btn, UITheme.PASTEL_PINK, UITheme.INK_DARK, 16, 16)
 	map_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/world_map.tscn"))
 	btn_row.add_child(map_btn)
 
 	var home_btn := Button.new()
-	home_btn.text = "🏠 Màn hình chính"
+	home_btn.text = "Màn hình chính"
 	home_btn.custom_minimum_size = Vector2(190, 48)
 	UITheme.style_button(home_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 16)
 	home_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/main_menu.tscn"))

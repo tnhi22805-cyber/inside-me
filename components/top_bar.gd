@@ -62,8 +62,8 @@ func _init(title_text: String = "", back_scene: String = "") -> void:
 	hbox.add_child(lv_pill)
 
 	_mute_btn = Button.new()
-	_mute_btn.custom_minimum_size = Vector2(46, 0)
-	UITheme.style_button(_mute_btn, Color("#FFF0F4"), UITheme.INK_DARK, 14, 16)
+	_mute_btn.custom_minimum_size = Vector2(96, 0)
+	UITheme.style_button(_mute_btn, Color("#FFF0F4"), UITheme.INK_DARK, 14, 14)
 	_mute_btn.pressed.connect(func():
 		SaveManager.set_audio_settings(SaveManager.get_sfx_volume(), not SaveManager.is_muted())
 		refresh()
@@ -89,4 +89,4 @@ func refresh() -> void:
 	var lv := GameData.get_level_info(sc)
 	_score_label.text = "★ %d điểm" % sc
 	_level_label.text = "%s" % lv["vi"]
-	_mute_btn.text = "🔇" if SaveManager.is_muted() else "🔊"
+	_mute_btn.text = "Âm: Tắt" if SaveManager.is_muted() else "Âm: Bật"

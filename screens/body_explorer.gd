@@ -24,7 +24,7 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 16)
 	margin.add_child(outer)
 
-	var top := TopBar.new("🧍 Khám phá cơ thể người", "res://screens/main_menu.tscn")
+	var top := TopBar.new("Khám phá cơ thể người", "res://screens/main_menu.tscn")
 	outer.add_child(top)
 
 	var content := HBoxContainer.new()
@@ -45,7 +45,7 @@ func _ready() -> void:
 	fv.add_child(UITheme.make_label("Chọn hệ cơ quan", 18, UITheme.INK_DARK))
 
 	var all_btn := Button.new()
-	all_btn.text = "✨ Tất cả (20)"
+	all_btn.text = "Tất cả (20)"
 	UITheme.style_button(all_btn, UITheme.PASTEL_YELLOW, UITheme.INK_DARK, 14, 15)
 	all_btn.pressed.connect(func(): _apply_filter(""))
 	fv.add_child(all_btn)
@@ -138,7 +138,7 @@ func _refresh_list() -> void:
 			UITheme.style_button(btn, z["bg_tint"], UITheme.INK_DARK, 14, 15, z["color"])
 			btn.pressed.connect(_open_organ.bind(oid))
 		else:
-			btn.text = "  🔒  ??? (Hoàn thành %s)" % z["vi_title"]
+			btn.text = "  ○  ??? (Hoàn thành %s)" % z["vi_title"]
 			btn.disabled = true
 			UITheme.style_button(btn, Color("#F1EEF3"), UITheme.INK_SOFT, 14, 14)
 		_list_box.add_child(btn)
