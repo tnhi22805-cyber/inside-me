@@ -52,14 +52,14 @@ func _ready() -> void:
 	left.add_child(main_row)
 
 	var start_btn := Button.new()
-	start_btn.text = "▶  Bắt đầu hành trình"
+	start_btn.text = "Bắt đầu hành trình"
 	start_btn.custom_minimum_size = Vector2(270, 58)
 	UITheme.style_button(start_btn, UITheme.PASTEL_PINK, UITheme.INK_DARK, 22, 20)
 	start_btn.pressed.connect(func(): SceneRouter.go_to("res://screens/world_map.tscn"))
 	main_row.add_child(start_btn)
 
 	var restart_btn := Button.new()
-	restart_btn.text = "↺ Chơi lại từ đầu"
+	restart_btn.text = "Chơi lại từ đầu"
 	restart_btn.custom_minimum_size = Vector2(180, 58)
 	UITheme.style_button(restart_btn, Color.WHITE, UITheme.INK_DARK, 22, 16, UITheme.PASTEL_RED_SOFT)
 	restart_btn.pressed.connect(_show_reset_confirm)
@@ -189,7 +189,7 @@ func _show_reset_confirm() -> void:
 	v.add_theme_constant_override("separation", 14)
 	card.add_child(v)
 
-	v.add_child(UITheme.make_label("↺ Chơi lại từ đầu?", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UITheme.make_label("Chơi lại từ đầu?", 24, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
 	v.add_child(UITheme.make_label("Toàn bộ điểm số, khu vực đã mở, lịch sử trắc nghiệm và huy hiệu sẽ được đặt lại về ban đầu.", 15, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var row := HBoxContainer.new()

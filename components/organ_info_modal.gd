@@ -63,11 +63,11 @@ func _init() -> void:
 	var sep := HSeparator.new()
 	vbox.add_child(sep)
 
-	vbox.add_child(UITheme.make_label("● Vị trí:", 16, UITheme.PASTEL_PURPLE_DARK))
+	vbox.add_child(UITheme.make_label("• Vị trí:", 16, UITheme.PASTEL_PURPLE_DARK))
 	_loc_lbl = UITheme.make_label("", 17, UITheme.INK_DARK, true)
 	vbox.add_child(_loc_lbl)
 
-	vbox.add_child(UITheme.make_label("★ Chức năng chính:", 16, UITheme.PASTEL_BLUE_DARK))
+	vbox.add_child(UITheme.make_label("• Chức năng chính:", 16, UITheme.PASTEL_BLUE_DARK))
 	_func_lbl = UITheme.make_label("", 17, UITheme.INK_DARK, true)
 	vbox.add_child(_func_lbl)
 
@@ -78,7 +78,7 @@ func _init() -> void:
 	var fact_v := VBoxContainer.new()
 	fact_v.add_theme_constant_override("separation", 4)
 	fact_panel.add_child(fact_v)
-	fact_v.add_child(UITheme.make_label("★ Em có biết?", 15, Color("#B45309")))
+	fact_v.add_child(UITheme.make_label("Em có biết?", 15, Color("#B45309")))
 	_fact_lbl = UITheme.make_label("", 15, UITheme.INK_DARK, true)
 	fact_v.add_child(_fact_lbl)
 
@@ -87,7 +87,7 @@ func _init() -> void:
 	vbox.add_child(btn_row)
 
 	var close_btn := Button.new()
-	close_btn.text = "Đã hiểu! ✓"
+	close_btn.text = "Đã hiểu!"
 	close_btn.custom_minimum_size = Vector2(180, 46)
 	UITheme.style_button(close_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 18, 17)
 	close_btn.pressed.connect(hide_modal)

@@ -77,11 +77,11 @@ func _ready() -> void:
 
 		var status_text := ""
 		if completed:
-			status_text = "✓ Hoàn thành (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
+			status_text = "Hoàn thành (%d/4 nhiệm vụ)  •  %d điểm" % [done_tasks, z_score]
 		elif unlocked:
-			status_text = "▶ Đang mở (%d/4 nhiệm vụ)  •  ★ %d điểm" % [done_tasks, z_score]
+			status_text = "Đang mở (%d/4 nhiệm vụ)  •  %d điểm" % [done_tasks, z_score]
 		else:
-			status_text = "○ Hoàn thành khu vực trước để mở khóa"
+			status_text = "Chưa mở (hoàn thành khu vực trước)"
 		info.add_child(UITheme.make_label(status_text, 14, z["accent"] if unlocked else UITheme.INK_SOFT))
 
 		var enter_btn := Button.new()

@@ -214,7 +214,7 @@ func _finish_drag(drop_gpos: Vector2) -> void:
 			SaveManager.add_score(GameData.SCORE_PUZZLE_ORGAN, _zone_id)
 
 		var o: Dictionary = GameData.ORGANS[oid]
-		_feedback_lbl.text = "✓ Chính xác! %s" % o["name"]
+		_feedback_lbl.text = "Chính xác! %s" % o["name"]
 		_hint_lbl.text = o["function"]
 		_update_progress()
 
@@ -228,7 +228,7 @@ func _finish_drag(drop_gpos: Vector2) -> void:
 			_drag_source_card.modulate.a = 1.0
 		_body.pulse_organ_id = oid
 		var o: Dictionary = GameData.ORGANS[oid]
-		_feedback_lbl.text = "✖ Chưa đúng vị trí của %s, thử lại nhé!" % o["name"]
+		_feedback_lbl.text = "Chưa đúng vị trí của %s, thử lại nhé!" % o["name"]
 		_hint_lbl.text = "Gợi ý: %s" % o["hint"]
 
 	_drag_organ_id = ""

@@ -191,7 +191,7 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 		_correct_count += 1
 		UITheme.style_button(clicked_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 17, UITheme.PASTEL_MINT_DARK)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
-		_feedback_lbl.text = "✓ Chính xác! (+%d điểm)\n%s" % [GameData.SCORE_QUIZ_CORRECT, q["explain"]]
+		_feedback_lbl.text = "Chính xác! (+%d điểm)\n%s" % [GameData.SCORE_QUIZ_CORRECT, q["explain"]]
 		SaveManager.record_quiz_correct(1)
 		var target_z: String = q.get("zone", _zone_id) if _is_all_mode else _zone_id
 		if _is_all_mode or not SaveManager.is_task_done(_zone_id, "quiz"):
@@ -203,7 +203,7 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 		if correct_idx >= 0 and correct_idx < buttons.size():
 			UITheme.style_button(buttons[correct_idx], UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 17, UITheme.PASTEL_MINT_DARK)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
-		_feedback_lbl.text = "✖ Chưa đúng rồi! Đáp án đúng là: %s.\n%s" % [q["options"][correct_idx], q["explain"]]
+		_feedback_lbl.text = "Chưa đúng rồi! Đáp án đúng là: %s.\n%s" % [q["options"][correct_idx], q["explain"]]
 		_wrong_entries.append({
 			"question": q,
 			"chosen_text": str(q["options"][choice_idx]),
@@ -261,7 +261,7 @@ func _show_summary() -> void:
 	var wrong_count: int = _wrong_entries.size()
 
 	_summary_view.add_child(UITheme.make_label("Tổng kết Knowledge Challenge", 26, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
-	_summary_view.add_child(UITheme.make_label("Đúng %d / %d câu (%d%%)  •  Sai %d câu  •  ★ +%d điểm" % [_correct_count, total, pct, wrong_count, _earned_score], 17, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
+	_summary_view.add_child(UITheme.make_label("Đúng %d / %d câu (%d%%)  •  Sai %d câu  •  +%d điểm" % [_correct_count, total, pct, wrong_count, _earned_score], 17, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -275,7 +275,7 @@ func _show_summary() -> void:
 	if _wrong_entries.is_empty():
 		var perfect := PanelContainer.new()
 		perfect.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 20, 2, false))
-		perfect.add_child(UITheme.make_label("★ Xuất sắc! Bạn không sai câu nào trong lượt này!", 18, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
+		perfect.add_child(UITheme.make_label("Xuất sắc! Bạn không sai câu nào trong lượt này!", 18, Color("#047857"), true, HORIZONTAL_ALIGNMENT_CENTER))
 		list_v.add_child(perfect)
 	else:
 		list_v.add_child(UITheme.make_label("Danh sách câu trả lời sai (%d câu):" % wrong_count, 16, UITheme.PASTEL_RED_DARK))
@@ -290,8 +290,8 @@ func _show_summary() -> void:
 			iv.add_theme_constant_override("separation", 4)
 			item_panel.add_child(iv)
 			iv.add_child(UITheme.make_label("%d. %s" % [i + 1, str(q["q"])], 16, UITheme.INK_DARK, true))
-			iv.add_child(UITheme.make_label("   ✖ Bạn chọn: %s" % str(entry["chosen_text"]), 14, Color("#DC2626"), true))
-			iv.add_child(UITheme.make_label("   ✔ Đáp án đúng: %s" % str(entry["correct_text"]), 14, Color("#059669"), true))
+			iv.add_child(UITheme.make_label("   - Bạn chọn: %s" % str(entry["chosen_text"]), 14, Color("#DC2626"), true))
+			iv.add_child(UITheme.make_label("   - Đáp án đúng: %s" % str(entry["correct_text"]), 14, Color("#059669"), true))
 			iv.add_child(UITheme.make_label("   • %s" % str(q["explain"]), 13, UITheme.INK_SOFT, true))
 
 	var btn_row := HBoxContainer.new()
@@ -300,7 +300,7 @@ func _show_summary() -> void:
 	_summary_view.add_child(btn_row)
 
 	var retry_all_btn := Button.new()
-	retry_all_btn.text = "↺ Làm lại toàn bộ"
+	retry_all_btn.text = "Làm lại toàn bộ"
 	retry_all_btn.custom_minimum_size = Vector2(200, 48)
 	UITheme.style_button(retry_all_btn, UITheme.PASTEL_BLUE, UITheme.INK_DARK, 16, 16)
 	retry_all_btn.pressed.connect(func(): _restart_quiz(_all_round_questions))

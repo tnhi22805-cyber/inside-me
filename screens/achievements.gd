@@ -75,11 +75,11 @@ func _ready() -> void:
 	outer.add_child(grid)
 
 	var emoji_map := {
-		"star": "★",
-		"book": "B",
-		"puzzle": "P",
-		"brain": "N",
-		"trophy": "♛",
+		"star": "1",
+		"book": "2",
+		"puzzle": "3",
+		"brain": "4",
+		"trophy": "5",
 	}
 
 	for a in GameData.ACHIEVEMENTS:
@@ -97,7 +97,7 @@ func _ready() -> void:
 		ic_panel.custom_minimum_size = Vector2(72, 72)
 		ic_panel.add_theme_stylebox_override("panel", UITheme.make_panel(a["color"] if unlocked else Color("#E2DCE8"), Color.WHITE, 99, 2, false))
 		row.add_child(ic_panel)
-		ic_panel.add_child(UITheme.make_label(emoji_map.get(a["icon"], "★") if unlocked else "○", 28, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
+		ic_panel.add_child(UITheme.make_label(emoji_map.get(a["icon"], "1") if unlocked else "?", 28, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER))
 
 		var tv := VBoxContainer.new()
 		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -105,5 +105,5 @@ func _ready() -> void:
 		tv.add_theme_constant_override("separation", 4)
 		row.add_child(tv)
 
-		tv.add_child(UITheme.make_label(a["title"] + ("  ✓" if unlocked else ""), 19, UITheme.INK_DARK if unlocked else UITheme.INK_SOFT))
+		tv.add_child(UITheme.make_label(a["title"] + (" (Đã đạt)" if unlocked else ""), 19, UITheme.INK_DARK if unlocked else UITheme.INK_SOFT))
 		tv.add_child(UITheme.make_label(a["desc"], 14, UITheme.INK_SOFT, true))

@@ -38,7 +38,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 14)
 	card.add_child(v)
 
-	var emoji_lbl := UITheme.make_label("♛" if game_just_done else ("★" if zone_just_done else "✓"), 54, UITheme.INK_DARK, false, HORIZONTAL_ALIGNMENT_CENTER)
+	var emoji_lbl := UITheme.make_label("HOÀN THÀNH!" if game_just_done else ("XUẤT SẮC!" if zone_just_done else "TỐT LẮM!"), 36, UITheme.PASTEL_PINK_DARK if game_just_done else UITheme.PASTEL_MINT_DARK, false, HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(emoji_lbl)
 
 	v.add_child(UITheme.make_label(str(info.get("title", "Hoàn thành thử thách!")), 30, UITheme.INK_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
@@ -49,11 +49,11 @@ func _ready() -> void:
 		v.add_child(UITheme.make_label(detail, 15, UITheme.INK_SOFT, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var score_earned: int = int(info.get("score_earned", 0))
-	var bonus_text := "★ +%d điểm thử thách" % score_earned
+	var bonus_text := "+%d điểm thử thách" % score_earned
 	if zone_just_done:
-		bonus_text += "\n+ %d điểm thưởng hoàn thành khu vực!" % GameData.SCORE_ZONE_COMPLETE
+		bonus_text += "\n+%d điểm thưởng hoàn thành khu vực!" % GameData.SCORE_ZONE_COMPLETE
 	if game_just_done:
-		bonus_text += "\n★ +%d điểm thưởng HOÀN THÀNH TOÀN BỘ TRÒ CHƠI!" % GameData.SCORE_GAME_COMPLETE
+		bonus_text += "\n+%d điểm thưởng HOÀN THÀNH TOÀN BỘ TRÒ CHƠI!" % GameData.SCORE_GAME_COMPLETE
 
 	var score_box := PanelContainer.new()
 	score_box.add_theme_stylebox_override("panel", UITheme.make_panel(UITheme.PASTEL_YELLOW, Color("#F59E0B"), 18, 2, false))
@@ -65,7 +65,7 @@ func _ready() -> void:
 		var unlock_box := PanelContainer.new()
 		unlock_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 18, 2, false))
 		v.add_child(unlock_box)
-		var msg := "✓ Các cơ quan của %s đã được tự động bổ sung vào mô hình cơ thể!" % z["vi_title"]
+		var msg := "Các cơ quan của %s đã được tự động bổ sung vào mô hình cơ thể!" % z["vi_title"]
 		var next_zid: String = str(reward.get("unlocked_next_zone", ""))
 		if not next_zid.is_empty():
 			msg += "\n→ Đã mở khóa khu vực mới: %s – %s!" % [GameData.ZONES[next_zid]["title"], GameData.ZONES[next_zid]["vi_title"]]
@@ -81,7 +81,7 @@ func _ready() -> void:
 		var b_panel := PanelContainer.new()
 		b_panel.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#F5EEFF"), UITheme.PASTEL_PURPLE_DARK, 16, 2, false))
 		v.add_child(b_panel)
-		b_panel.add_child(UITheme.make_label("★ Huy hiệu mới đạt được: " + ", ".join(names), 15, UITheme.PASTEL_PURPLE_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
+		b_panel.add_child(UITheme.make_label("Huy hiệu mới đạt được: " + ", ".join(names), 15, UITheme.PASTEL_PURPLE_DARK, true, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER

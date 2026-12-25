@@ -44,7 +44,7 @@ func _init(title_text: String = "", back_scene: String = "") -> void:
 	ssb.content_margin_top = 5
 	ssb.content_margin_bottom = 5
 	score_pill.add_theme_stylebox_override("panel", ssb)
-	_score_label = UITheme.make_label("★ 0 điểm", 15, UITheme.INK_DARK)
+	_score_label = UITheme.make_label("Điểm: 0", 15, UITheme.INK_DARK)
 	score_pill.add_child(_score_label)
 	hbox.add_child(score_pill)
 
@@ -87,6 +87,6 @@ func set_back_target(scene_path: String) -> void:
 func refresh() -> void:
 	var sc := SaveManager.get_score()
 	var lv := GameData.get_level_info(sc)
-	_score_label.text = "★ %d điểm" % sc
+	_score_label.text = "Điểm: %d" % sc
 	_level_label.text = "%s" % lv["vi"]
 	_mute_btn.text = "Âm: Tắt" if SaveManager.is_muted() else "Âm: Bật"

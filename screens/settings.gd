@@ -61,7 +61,7 @@ func _ready() -> void:
 	UITheme.style_button(save_name_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 14, 15)
 	save_name_btn.pressed.connect(func():
 		SaveManager.set_player_name(_name_input.text)
-		_status_lbl.text = "✓ Đã lưu tên người chơi!"
+		_status_lbl.text = "Đã lưu tên người chơi!"
 	)
 	name_row.add_child(save_name_btn)
 
@@ -113,7 +113,7 @@ func _ready() -> void:
 	v.add_child(UITheme.make_label("Tiến trình được lưu tự động tại: user://inside_me_save.json (không cần internet hay tài khoản).", 14, UITheme.INK_SOFT, true))
 
 	_reset_btn = Button.new()
-	_reset_btn.text = "↺ Đặt lại toàn bộ tiến trình"
+	_reset_btn.text = "Đặt lại toàn bộ tiến trình"
 	_reset_btn.custom_minimum_size = Vector2(260, 44)
 	_reset_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	UITheme.style_button(_reset_btn, UITheme.PASTEL_RED_SOFT, UITheme.INK_DARK, 14, 15)
@@ -127,10 +127,10 @@ func _ready() -> void:
 func _on_reset_pressed() -> void:
 	if not _confirm_reset:
 		_confirm_reset = true
-		_reset_btn.text = "✖ Nhấn lần nữa để XÁC NHẬN xóa tiến trình"
+		_reset_btn.text = "Nhấn lần nữa để XÁC NHẬN xóa tiến trình"
 		_status_lbl.text = "Lưu ý: Toàn bộ điểm, huy hiệu và khu vực đã mở sẽ đặt lại từ đầu."
 		return
 	SaveManager.reset_progress()
 	_confirm_reset = false
-	_reset_btn.text = "↺ Đặt lại toàn bộ tiến trình"
-	_status_lbl.text = "✓ Đã đặt lại tiến trình thành công! Bạn có thể bắt đầu hành trình mới."
+	_reset_btn.text = "Đặt lại toàn bộ tiến trình"
+	_status_lbl.text = "Đã đặt lại tiến trình thành công! Bạn có thể bắt đầu hành trình mới."

@@ -87,14 +87,14 @@ func _ready() -> void:
 	v.add_child(btn_row)
 
 	_reset_btn = Button.new()
-	_reset_btn.text = "↺ Làm lại"
+	_reset_btn.text = "Làm lại"
 	_reset_btn.custom_minimum_size = Vector2(150, 46)
 	UITheme.style_button(_reset_btn, Color("#F3EDF7"), UITheme.INK_DARK, 16, 16)
 	_reset_btn.pressed.connect(_reset_selection)
 	btn_row.add_child(_reset_btn)
 
 	_check_btn = Button.new()
-	_check_btn.text = "✓ Kiểm tra kết quả"
+	_check_btn.text = "Kiểm tra kết quả"
 	_check_btn.custom_minimum_size = Vector2(210, 46)
 	UITheme.style_button(_check_btn, UITheme.PASTEL_PEACH, UITheme.INK_DARK, 16, 16)
 	_check_btn.pressed.connect(_check_answer)
@@ -230,7 +230,7 @@ func _check_answer() -> void:
 	if ok:
 		AudioManager.play_sfx("correct")
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
-		_feedback_lbl.text = "✓ Chính xác! Bạn đã nối đúng hoàn toàn quá trình sinh học."
+		_feedback_lbl.text = "Chính xác! Bạn đã nối đúng hoàn toàn quá trình sinh học."
 		_check_btn.visible = false
 		_done_btn.visible = true
 		_show_explanations()
@@ -238,7 +238,7 @@ func _check_answer() -> void:
 		AudioManager.play_sfx("wrong")
 		_wrong_attempts += 1
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
-		var msg: String = "✖ Thứ tự chưa đúng rồi! (Sai %d lần) Hãy bấm 'Làm lại' và thử sắp xếp lại nhé." % _wrong_attempts
+		var msg: String = "Thứ tự chưa đúng rồi! (Sai %d lần) Hãy bấm 'Làm lại' và thử sắp xếp lại nhé." % _wrong_attempts
 		if _wrong_attempts > 3:
 			var first_step: String = str(_steps_correct[0]["label"])
 			var second_step: String = str(_steps_correct[1]["label"]) if _steps_correct.size() > 1 else ""

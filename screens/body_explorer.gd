@@ -134,11 +134,11 @@ func _refresh_list() -> void:
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.custom_minimum_size = Vector2(0, 44)
 		if unlocked:
-			btn.text = "  ●  %s" % o["name"]
+			btn.text = "  •  %s" % o["name"]
 			UITheme.style_button(btn, z["bg_tint"], UITheme.INK_DARK, 14, 15, z["color"])
 			btn.pressed.connect(_open_organ.bind(oid))
 		else:
-			btn.text = "  ○  ??? (Hoàn thành %s)" % z["vi_title"]
+			btn.text = "  [Khóa]  ??? (%s)" % z["vi_title"]
 			btn.disabled = true
 			UITheme.style_button(btn, Color("#F1EEF3"), UITheme.INK_SOFT, 14, 14)
 		_list_box.add_child(btn)
