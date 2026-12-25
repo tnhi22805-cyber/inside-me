@@ -7,6 +7,7 @@ var _is_all_mode: bool = false
 var _all_round_questions: Array = []
 var _questions: Array = []
 var _wrong_entries: Array = []
+var _user_answers: Dictionary = {}
 var _index: int = 0
 var _correct_count: int = 0
 var _earned_score: int = 0
@@ -23,6 +24,7 @@ var _question_lbl: Label
 var _options_box: VBoxContainer
 var _feedback_box: PanelContainer
 var _feedback_lbl: Label
+var _prev_btn: Button
 var _next_btn: Button
 
 
@@ -133,7 +135,16 @@ func _ready() -> void:
 
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
+	bottom.add_theme_constant_override("separation", 14)
 	v.add_child(bottom)
+
+	_prev_btn = Button.new()
+	_prev_btn.text = "Câu trước"
+	_prev_btn.custom_minimum_size = Vector2(180, 48)
+	_prev_btn.visible = false
+	UITheme.style_button(_prev_btn, Color("#F3EDF7"), UITheme.INK_DARK, 18, 17)
+	_prev_btn.pressed.connect(_on_prev)
+	bottom.add_child(_prev_btn)
 
 	_next_btn = Button.new()
 	_next_btn.text = "Câu tiếp theo"
@@ -174,10 +185,37 @@ func _show_question() -> void:
 		_options_box.add_child(btn)
 
 
-func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
+	_prev_btn.visible = (_index > 0)
+
+	if _user_answers.has(_index):
+		_answered = true
+		_apply_answer_visuals(int(_user_answers[_index]), false)
+
+
+func _select_answer(choice_idx: int, _clicked_btn: Button) -> void:
 	if _answered:
 		return
 	_answered = true
+	_user_answers[_index] = choice_idx
+	var q: Dictionary = _questions[_index]
+	var correct_idx: int = int(q["answer"])
+	if choice_idx == correct_idx:
+		_correct_count += 1
+		SaveManager.record_quiz_correct(1)
+		var target_z: String = q.get("zone", _zone_id) if _is_all_mode else _zone_id
+		if _is_all_mode or not SaveManager.is_task_done(_zone_id, "quiz"):
+			_earned_score += GameData.SCORE_QUIZ_CORRECT
+			SaveManager.add_score(GameData.SCORE_QUIZ_CORRECT, target_z)
+	else:
+		_wrong_entries.append({
+			"question": q,
+			"chosen_text": str(q["options"][choice_idx]),
+			"correct_text": str(q["options"][correct_idx]),
+		})
+	_apply_answer_visuals(choice_idx, true)
+
+
+func _apply_answer_visuals(choice_idx: int, play_sfx: bool) -> void:
 	var q: Dictionary = _questions[_index]
 	var correct_idx: int = int(q["answer"])
 	var buttons := _options_box.get_children()
@@ -189,31 +227,30 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 
 	_feedback_box.visible = true
 	if choice_idx == correct_idx:
-		AudioManager.play_sfx("correct")
-		_correct_count += 1
-		UITheme.style_answer_result(clicked_btn, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 16, 17, 3)
+		if play_sfx:
+			AudioManager.play_sfx("correct")
+		if choice_idx >= 0 and choice_idx < buttons.size():
+			UITheme.style_answer_result(buttons[choice_idx] as Button, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 16, 17, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chính xác! (+%d điểm)\n%s" % [GameData.SCORE_QUIZ_CORRECT, q["explain"]]
-		SaveManager.record_quiz_correct(1)
-		var target_z: String = q.get("zone", _zone_id) if _is_all_mode else _zone_id
-		if _is_all_mode or not SaveManager.is_task_done(_zone_id, "quiz"):
-			_earned_score += GameData.SCORE_QUIZ_CORRECT
-			SaveManager.add_score(GameData.SCORE_QUIZ_CORRECT, target_z)
 	else:
-		AudioManager.play_sfx("wrong")
-		UITheme.style_answer_result(clicked_btn, Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, Color("#991B1B"), 16, 17, 3)
+		if play_sfx:
+			AudioManager.play_sfx("wrong")
+		if choice_idx >= 0 and choice_idx < buttons.size():
+			UITheme.style_answer_result(buttons[choice_idx] as Button, Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, Color("#991B1B"), 16, 17, 3)
 		if correct_idx >= 0 and correct_idx < buttons.size():
 			UITheme.style_answer_result(buttons[correct_idx] as Button, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 16, 17, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chưa đúng rồi! Đáp án đúng là: %s.\n%s" % [q["options"][correct_idx], q["explain"]]
-		_wrong_entries.append({
-			"question": q,
-			"chosen_text": str(q["options"][choice_idx]),
-			"correct_text": str(q["options"][correct_idx]),
-		})
 
 	_next_btn.visible = true
 	_next_btn.text = "Tổng kết bài làm" if _index >= _questions.size() - 1 else "Câu tiếp theo"
+
+
+func _on_prev() -> void:
+	if _index > 0:
+		_index -= 1
+		_show_question()
 
 
 func _on_next() -> void:
@@ -243,6 +280,7 @@ func _on_next() -> void:
 func _restart_quiz(question_list: Array) -> void:
 	_questions = question_list.duplicate()
 	_wrong_entries.clear()
+	_user_answers.clear()
 	_index = 0
 	_correct_count = 0
 	_earned_score = 0
