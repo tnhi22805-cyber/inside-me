@@ -85,6 +85,25 @@ static func style_button(btn: Button, bg: Color, text_color: Color = INK_DARK, r
 		btn.pressed.connect(AudioManager.play_sfx.bind("click"))
 
 
+static func style_answer_result(btn: Button, bg: Color, border: Color, text_color: Color = INK_DARK, radius: int = 16, font_size: int = 17, border_width: int = 3) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = bg
+	box.border_color = border
+	box.set_border_width_all(border_width)
+	box.border_width_bottom = border_width + 2
+	box.set_corner_radius_all(radius)
+	box.content_margin_left = 18
+	box.content_margin_right = 18
+	box.content_margin_top = 10
+	box.content_margin_bottom = 10
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		btn.add_theme_stylebox_override(state, box)
+	for c_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+		btn.add_theme_color_override(c_key, text_color)
+	btn.add_theme_font_size_override("font_size", font_size)
+	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
 static func make_label(text: String, size: int = 18, color: Color = INK_DARK, autowrap: bool = false, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var lbl := Label.new()
 	lbl.text = text

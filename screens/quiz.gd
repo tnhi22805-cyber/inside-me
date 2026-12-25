@@ -183,13 +183,15 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 	var buttons := _options_box.get_children()
 	for b in buttons:
 		if b is Button:
-			b.disabled = true
+			var opt_btn := b as Button
+			opt_btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
+			UITheme.style_answer_result(opt_btn, Color("#FFFFFF"), UITheme.BORDER_SOFT, UITheme.INK_SOFT, 16, 17, 2)
 
 	_feedback_box.visible = true
 	if choice_idx == correct_idx:
 		AudioManager.play_sfx("correct")
 		_correct_count += 1
-		UITheme.style_button(clicked_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 17, UITheme.PASTEL_MINT_DARK)
+		UITheme.style_answer_result(clicked_btn, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 16, 17, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chính xác! (+%d điểm)\n%s" % [GameData.SCORE_QUIZ_CORRECT, q["explain"]]
 		SaveManager.record_quiz_correct(1)
@@ -199,9 +201,9 @@ func _select_answer(choice_idx: int, clicked_btn: Button) -> void:
 			SaveManager.add_score(GameData.SCORE_QUIZ_CORRECT, target_z)
 	else:
 		AudioManager.play_sfx("wrong")
-		UITheme.style_button(clicked_btn, UITheme.PASTEL_RED_SOFT, UITheme.INK_DARK, 16, 17, UITheme.PASTEL_RED_DARK)
+		UITheme.style_answer_result(clicked_btn, Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, Color("#991B1B"), 16, 17, 3)
 		if correct_idx >= 0 and correct_idx < buttons.size():
-			UITheme.style_button(buttons[correct_idx], UITheme.PASTEL_MINT, UITheme.INK_DARK, 16, 17, UITheme.PASTEL_MINT_DARK)
+			UITheme.style_answer_result(buttons[correct_idx] as Button, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 16, 17, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chưa đúng rồi! Đáp án đúng là: %s.\n%s" % [q["options"][correct_idx], q["explain"]]
 		_wrong_entries.append({

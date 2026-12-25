@@ -113,6 +113,7 @@ func _show_task() -> void:
 		btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		btn.custom_minimum_size = Vector2(180, 170)
 		UITheme.style_button(btn, Color("#FAF7FC"), UITheme.INK_DARK, 20, 16, UITheme.BORDER_SOFT)
+		btn.set_meta("organ_id", oid)
 		btn.pressed.connect(_choose_option.bind(oid, btn))
 
 		var bv := VBoxContainer.new()
@@ -144,15 +145,20 @@ func _choose_option(chosen_id: String, clicked_btn: Button) -> void:
 	var target_id: String = task["target"]
 	var target_organ: Dictionary = GameData.ORGANS[target_id]
 
+	var correct_btn: Button = null
 	for b in _options_grid.get_children():
 		if b is Button:
-			b.disabled = true
+			var opt_btn := b as Button
+			opt_btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
+			UITheme.style_answer_result(opt_btn, Color("#FFFFFF"), UITheme.BORDER_SOFT, UITheme.INK_SOFT, 20, 16, 2)
+			if str(opt_btn.get_meta("organ_id", "")) == target_id:
+				correct_btn = opt_btn
 
 	_feedback_box.visible = true
 	if chosen_id == target_id:
 		AudioManager.play_sfx("correct")
 		_correct_count += 1
-		UITheme.style_button(clicked_btn, UITheme.PASTEL_MINT, UITheme.INK_DARK, 20, 16, UITheme.PASTEL_MINT_DARK)
+		UITheme.style_answer_result(clicked_btn, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 20, 16, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chính xác! Đó là %s.\n%s" % [target_organ["name"], target_organ["function"]]
 		SaveManager.discover_organ(target_id)
@@ -161,7 +167,9 @@ func _choose_option(chosen_id: String, clicked_btn: Button) -> void:
 			SaveManager.add_score(GameData.SCORE_DETECTIVE_ORGAN, _zone_id)
 	else:
 		AudioManager.play_sfx("wrong")
-		UITheme.style_button(clicked_btn, UITheme.PASTEL_RED_SOFT, UITheme.INK_DARK, 20, 16, UITheme.PASTEL_RED_DARK)
+		UITheme.style_answer_result(clicked_btn, Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, Color("#991B1B"), 20, 16, 3)
+		if correct_btn != null:
+			UITheme.style_answer_result(correct_btn, Color("#ECFDF5"), UITheme.PASTEL_MINT_DARK, Color("#065F46"), 20, 16, 3)
 		_feedback_box.add_theme_stylebox_override("panel", UITheme.make_panel(Color("#FEF2F2"), UITheme.PASTEL_RED_DARK, 16, 2, false))
 		_feedback_lbl.text = "Chưa đúng rồi! Đáp án chính xác là %s.\n%s" % [target_organ["name"], target_organ["function"]]
 
